@@ -4,33 +4,26 @@ class Crossfyre < Formula
   # One tarball per system and arch. on_intel and on_arm blocks cannot hold a url, so
   # this is the conditional Homebrew leaves to taps.
   if OS.mac? && Hardware::CPU.arm?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.44/crossfyre-v0.1.44-darwin-aarch64.tar.gz"
-    sha256 "48818131120f91d9b426c1ea2ecd60290260659ef71e3c7bf4ba8248ee220b88"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.45/crossfyre-v0.1.45-darwin-aarch64.tar.gz"
+    sha256 "a0f30b0bdf71fab3caf3a0f3fe38a1a249b8c14a91f147a179a13feaad1dc81d"
   elsif OS.mac?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.44/crossfyre-v0.1.44-darwin-x86_64.tar.gz"
-    sha256 "009b95da8bf899f82a616ac3e0d480704b6e678d0387012897f30c04e34b57f7"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.45/crossfyre-v0.1.45-darwin-x86_64.tar.gz"
+    sha256 "a0deb061f981977019dd6e04347eb05cc01d44b1f2fae7048c9e0362283a4c87"
   elsif Hardware::CPU.arm?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.44/crossfyre-v0.1.44-linux-aarch64.tar.gz"
-    sha256 "4d1dcc34b2868297663786970999dc05304a4e940aeec2b8ac94f49e55cbda95"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.45/crossfyre-v0.1.45-linux-aarch64.tar.gz"
+    sha256 "b9f4ce89859aa5ede8839816b169cd7aafc8bf80c4e101bacb3588324843f47b"
   else
-    url "https://bins.crossfyre.io/crossfyre/v0.1.44/crossfyre-v0.1.44-linux-x86_64.tar.gz"
-    sha256 "03f1bd83e3f4a8300004f2750be1921158b6eb1ce309c8ac897fd45da784ca08"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.45/crossfyre-v0.1.45-linux-x86_64.tar.gz"
+    sha256 "42701ebc374014801f2da46331198fc2b8212de63f549848f389ea09c9261bad"
   end
-  version "0.1.44"
-  # Apache-2.0 for the open source parts, and BINARY-LICENCE.txt, which SPDX has no
-  # identifier for, for the binary as a whole.
-  license all_of: ["Apache-2.0", :cannot_represent]
+  version "0.1.45"
+  license "Apache-2.0"
 
   livecheck do
     url "https://bins.crossfyre.io/crossfyre/latest.json"
     strategy :json do |json|
       json["version"]
     end
-  end
-
-  # The CLI unpacks the engines it fetches with unzip, which macOS has of its own.
-  on_linux do
-    depends_on "unzip"
   end
 
   def install
@@ -46,7 +39,7 @@ class Crossfyre < Formula
     JSON
     chmod 0755, lib/"crossfyre"
 
-    prefix.install "LICENSE", "BINARY-LICENCE.txt", "THIRD-PARTY-NOTICES"
+    prefix.install "LICENSE", "THIRD-PARTY-NOTICES"
   end
 
   def caveats

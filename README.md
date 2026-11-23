@@ -54,9 +54,9 @@ Linux.
 
 ## Licence
 
-The CLI is a first-party build. Its open source parts are under the Apache License
-2.0 and live at https://github.com/clickswave/crossfyre-toolchain. The binary as a
-whole is under `BINARY-LICENCE.txt`, which the formula installs next to `LICENSE`
-and `THIRD-PARTY-NOTICES` in `$(brew --prefix crossfyre)`.
+The CLI is built from https://github.com/clickswave/crossfyre-toolchain and is
+under the Apache License 2.0, as its source is. The formula installs `LICENSE`, and
+`THIRD-PARTY-NOTICES` with the licences of the open source components compiled into
+it, in `$(brew --prefix crossfyre)`.
 
 The formula files in this repository are under the 0BSD licence in `LICENSE`.
