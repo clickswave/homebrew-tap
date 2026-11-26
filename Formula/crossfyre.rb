@@ -4,19 +4,19 @@ class Crossfyre < Formula
   # One tarball per system and arch. on_intel and on_arm blocks cannot hold a url, so
   # this is the conditional Homebrew leaves to taps.
   if OS.mac? && Hardware::CPU.arm?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.46/crossfyre-v0.1.46-darwin-aarch64.tar.gz"
-    sha256 "d6d8e2c198fecd98257677c7d938633dca9e7b9570fb497c6bd640dfbd2eb296"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.47/crossfyre-v0.1.47-darwin-aarch64.tar.gz"
+    sha256 "c35d0fe312cda2fd6e175e029f3916afa52f71364b8a2c3f1801fb77b2f8abaa"
   elsif OS.mac?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.46/crossfyre-v0.1.46-darwin-x86_64.tar.gz"
-    sha256 "16b9c00c328205bef42f21a9c81f4080531a560b8387da1e3d64b225158fcbb5"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.47/crossfyre-v0.1.47-darwin-x86_64.tar.gz"
+    sha256 "eb9c841ccdb64439c90dea13e82699826a29d8b5718f20ac9bf2847ea955d7d6"
   elsif Hardware::CPU.arm?
-    url "https://bins.crossfyre.io/crossfyre/v0.1.46/crossfyre-v0.1.46-linux-aarch64.tar.gz"
-    sha256 "60f225b6652049db6eaace47473230c5c27aee4c69105e640c2c4370b9c4490c"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.47/crossfyre-v0.1.47-linux-aarch64.tar.gz"
+    sha256 "6adfa1178ae9fdc9355f024571879d43d7ae83f4afd46fd6a2109d82b7f6fe63"
   else
-    url "https://bins.crossfyre.io/crossfyre/v0.1.46/crossfyre-v0.1.46-linux-x86_64.tar.gz"
-    sha256 "c57b4969dd3a23cb696f59e89e81f22a90e97b4a6149f8e7f7f97487fc30ef80"
+    url "https://bins.crossfyre.io/crossfyre/v0.1.47/crossfyre-v0.1.47-linux-x86_64.tar.gz"
+    sha256 "72e774b929fa913cdc0e607a64094f459d553ee53dfb00deb48aacef33e5ab3c"
   end
-  version "0.1.46"
+  version "0.1.47"
   license "Apache-2.0"
 
   livecheck do
